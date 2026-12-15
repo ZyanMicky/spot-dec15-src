@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glasshouse Pairs — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='38' r='20' fill='%23e88ca0'/%3E%3Ccircle cx='50' cy='38' r='8' fill='%23f6c453'/%3E%3Cpath d='M50 58 V92' stroke='%232e6b4f' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <div id="brandMark" aria-hidden="true">❀</div>
+    <div>
+      <h1>Glasshouse Pairs</h1>
+      <p id="tagline">Two botanical glasshouses · 8 dioramas · 7 differences in each</p>
+    </div>
+  </div>
+  <div id="hud" role="status" aria-label="Game status">
+    <div class="stat"><span class="statLabel">Diorama</span><strong id="hudScene">1 / 8</strong></div>
+    <div class="stat"><span class="statLabel">Found</span><strong id="hudFound">0 / 7</strong></div>
+    <div class="stat"><span class="statLabel">Remaining</span><strong id="hudLeft">7</strong></div>
+    <div class="stat"><span class="statLabel">Time</span><strong id="hudTime">5:00</strong></div>
+    <div class="stat"><span class="statLabel">Score</span><strong id="hudScore">0</strong></div>
+    <div class="stat"><span class="statLabel">Streak</span><strong id="hudStreak">×0</strong></div>
+    <div class="stat"><span class="statLabel">Hints</span><strong id="hudHints">3</strong></div>
+  </div>
+</header>
+
+<section id="sceneStrip">
+  <div>
+    <h2 id="sceneName">Orchid House</h2>
+    <p id="sceneHint">Click a difference in either glasshouse. Wrong clicks cost 5 seconds.</p>
+  </div>
+  <div id="controls">
+    <label id="difficultyWrap">Difficulty
+      <select id="difficulty" aria-label="Difficulty">
+        <option value="relaxed">Relaxed · 10:00</option>
+        <option value="classic" selected>Classic · 5:00</option>
+        <option value="blitz">Blitz · 2:30</option>
+      </select>
+    </label>
+    <button id="btnHint" type="button">◎ Hint (H)</button>
+    <button id="btnZoom" type="button" aria-pressed="false">⌕ Zoom lens (Z)</button>
+    <button id="btnPause" type="button">❚❚ Pause (P)</button>
+    <button id="btnMap" type="button">▦ Dioramas</button>
+    <button id="btnSound" type="button" aria-pressed="true">♪ Sound (M)</button>
+    <button id="btnRestart" type="button">↺ Restart</button>
+  </div>
+</section>
+
+<div id="progressRow" aria-hidden="true">
+  <div id="progressTrack"><div id="progressFill"></div></div>
+  <div id="foundPips"></div>
+  <div id="message" role="status">Find all 7 differences before the glasshouse bell.</div>
+</div>
+
+<main id="stage">
+  <figure class="panelWrap" id="wrapLeft">
+    <figcaption><span class="panelTag">Glasshouse A</span><span class="panelSub">the original planting</span></figcaption>
+    <div class="canvasBox">
+      <canvas id="panelLeft" width="560" height="420" tabindex="0" aria-label="Left glasshouse picture. Click differences, or use arrow keys and Enter."></canvas>
+      <canvas class="lens" id="lensLeft" width="170" height="170" hidden></canvas>
+    </div>
+  </figure>
+  <div id="divider" aria-hidden="true"><span>≠</span></div>
+  <figure class="panelWrap" id="wrapRight">
+    <figcaption><span class="panelTag alt">Glasshouse B</span><span class="panelSub">the replanted copy</span></figcaption>
+    <div class="canvasBox">
+      <canvas id="panelRight" width="560" height="420" tabindex="0" aria-label="Right glasshouse picture. Click differences, or use arrow keys and Enter."></canvas>
+      <canvas class="lens" id="lensRight" width="170" height="170" hidden></canvas>
+    </div>
+  </figure>
+
+  <div id="overlay" hidden>
+    <div id="overlayCard">
+      <div id="overlayKicker">Diorama complete</div>
+      <h2 id="overlayTitle">All 7 differences found</h2>
+      <div id="overlayStars" aria-label="Stars earned">★★★</div>
+      <p id="overlayText"></p>
+      <div id="overlayButtons">
+        <button id="btnNext" type="button">Next diorama →</button>
+        <button id="btnReplay" type="button">Replay this one</button>
+        <button id="btnOverlayMap" type="button">Choose diorama</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mapOverlay" hidden>
+    <div id="mapCard">
+      <h2>Choose a diorama</h2>
+      <p>Eight glasshouses, seven hidden changes in every pair. Finished houses keep their stars.</p>
+      <div id="mapGrid"></div>
+      <button id="btnCloseMap" type="button">Back to the hunt</button>
+    </div>
+  </div>
+</main>
+
+<footer id="footbar">
+  <span>Mouse: click either panel · Zoom lens follows your cursor</span>
+  <span>Keyboard: arrows move the brass reticle · Enter marks · H hint · Z zoom · P pause · M mute</span>
+  <span id="bestLine">Best score this visit: 0</span>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
